@@ -1,0 +1,4 @@
+run,Win_um,Wtail_um,Wn_um,Wp_um,Wpre_um,delay_1mV_ps,tau_ps,energy_fJ,offset_sigma_mV,noise_uVrms,notes
+1,4,1,1,1,0.5,119.7,,74.2,,,Spectre pre-layout nominal
+2,4,1,1,1,0.5,201.2,,52.95,9.28,700,Spectre pre-layout nominal; HVT except input pair
+3,6,1,1,1,0.5,206.4,,59.76,7.57,615,Spectre pre-layout nominal; HVT except input pair; final

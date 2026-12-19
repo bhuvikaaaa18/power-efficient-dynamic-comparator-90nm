@@ -1,0 +1,13 @@
+# Cadence lock, run and database files
+*.cdslck
+*.log
+*.raw/
+psf/
+simulation_runs/
+.cadence/
+# PDK and model files must not be published
+gpdk*/
+gpdk*.scs
+*.lib.defs
+# Local preview of the README
+report.html
