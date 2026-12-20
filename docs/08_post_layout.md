@@ -102,11 +102,21 @@ This gives σ = **0.57 mV rms** (95% range about 0.54 to 0.60 mV) and an offset 
 | 1 mV | 0.43 mV | 0.84 mV | 0.94 mV | < 2.3 mV | Yes |
 | 100 mV | 5.08 mV | 3.65 mV | 5.55 mV | < 2.3 mV | No |
 
+### Energy, power and delay
+
+All 45 points. `vip` ramps from -20 to +20 mV over 8 µs, so the input is about -15 mV in the measured cycles. Version 1 used a 2 µs ramp, which gives about 1 mV, so the two sets are not a direct comparison. Power is the average over the first 2 µs. Data: [../results/pvt_post_layout_v2.csv](../results/pvt_post_layout_v2.csv).
+
+| Quantity | Nominal | Worst | Worst condition | Target | Points meeting target |
+|---|---|---|---|---|---|
+| Energy per comparison | 62.6 fJ | 86.3 fJ | FF, 1.32 V, 125 °C | < 100 fJ | 45 of 45 |
+| Power at 10 MHz | 0.61 µW | 0.84 µW | FF, 1.32 V, 125 °C | < 1 µW | 45 of 45 |
+| Delay (`von`) | 186 ps | 460.1 ps | SS, 1.08 V, 125 °C | < 1 ns | 45 of 45 |
+
 ## Limitations and future work
 
 - Noise was not measured on version 1. At the 0.5 mV test input, `von` wins every decision because of the offset, so the method used before layout gives no result. It would need an input near 20 mV.
 - The 20 mV systematic offset of version 1 is about 4 LSB, and larger than the random offset (σ = 7.57 mV before layout).
 - A constant offset shifts every ADC code equally and does not cause nonlinearity, but it reduces the usable input range. It also changes with corner and temperature, so a single correction would not remove all of it.
-- Energy, power and delay of version 2 still have to be measured with the same input ramp as version 1.
+- Energy, power and delay of version 2 were measured at about -15 mV input, not at 1 mV as for version 1.
 - The 0.1 mV offset ramp of version 2 still has to be completed for 12 of the 45 points.
 - The input pair is not interleaved in either version.

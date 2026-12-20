@@ -7,7 +7,7 @@ This project designs a **StrongARM latch comparator** in 90 nm CMOS (gpdk090) at
 ## Main results
 
 - **55% less worst-case energy** than the first version of the design (189.2 fJ reduced to 85.0 fJ), by using high-threshold transistors.
-- **Energy and power targets are met at all 45 process, voltage and temperature points**, before layout and after the first layout.
+- **Energy and power targets are met at all 45 process, voltage and temperature points**, before and after layout.
 - **Layout offset reduced from 20 mV to 0.8 mV** by a second layout with matched left and right wiring.
 - The layout passes **DRC and LVS**. Its area is about 119 µm².
 - **Main limitation:** kickback is above its target for a large (100 mV) input. See [section 8](#8-post-layout-simulation).
@@ -189,10 +189,12 @@ Real wires have resistance and capacitance. These were extracted from the layout
 | Noise | 0.61 mV | Not measured | **0.57 mV** | < 0.7 mV |
 | Kickback, 1 mV input | 0.43 mV | 0.84 mV | 0.94 mV | < 2.3 mV |
 | Kickback, 100 mV input | 5.08 mV | 3.65 mV | 5.55 mV | < 2.3 mV (not met) |
-| Energy, nominal | 59.8 fJ | 64.1 fJ | To be measured | < 100 fJ |
-| Energy, worst case | 85.0 fJ | 87.9 fJ | To be measured | < 100 fJ |
-| Power, worst case | 0.78 µW | 0.86 µW | To be measured | < 1 µW |
-| Delay of `von`, worst case | 548.3 ps | 517.5 ps | To be measured | < 1 ns |
+| Energy, nominal | 59.8 fJ | 64.1 fJ | 62.6 fJ* | < 100 fJ |
+| Energy, worst case | 85.0 fJ | 87.9 fJ | 86.3 fJ* | < 100 fJ |
+| Power, worst case | 0.78 µW | 0.86 µW | 0.84 µW* | < 1 µW |
+| Delay of `von`, worst case | 548.3 ps | 517.5 ps | 460.1 ps* | < 1 ns |
+
+\* Measured with an input of about -15 mV. The other two columns use 1 mV, so these values are not a direct comparison. A larger input gives a shorter delay.
 
 **Layout 1 had a large offset.** `vip` had to be about 20 mV above `vin` before `vop` won. Its wires were not the same on the left and right: for example, the wire from the latch to the output inverter was 213 Ω on one side and 437 Ω on the other.
 
@@ -213,11 +215,11 @@ More detail is in [docs/08_post_layout.md](docs/08_post_layout.md).
 
 ## 9. Conclusion
 
-The comparator meets its energy and power targets at all 45 points before layout and after the first layout. The second layout removes almost all of the offset that the first one added. Changing to high-threshold transistors was the key step, because leakage dominated the energy at high temperature.
+The comparator meets its energy and power targets at all 45 points, before and after layout. The second layout removes almost all of the offset that the first one added. Changing to high-threshold transistors was the key step, because leakage dominated the energy at high temperature.
 
 **Limitations**
 
-- Energy, power and delay of the second layout still have to be measured under the same conditions as the first.
+- Energy, power and delay of the second layout were measured at about -15 mV input, not at 1 mV.
 - Kickback at 100 mV input is above its target.
 - Overdrive recovery, precharge time and offset against common-mode voltage were not tested.
 
