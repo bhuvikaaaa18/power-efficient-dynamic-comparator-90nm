@@ -1,0 +1,74 @@
+// Generated for: spectre
+// Generated on: Dec 19 17:42:04 2026
+// Design library name: comparator
+// Design cell name: comparator_hvt_tb
+// Design view name: schematic
+simulator lang=spectre
+global 0
+parameters vcm=0.6 vdd=1.2 vdiff=1
+include "gpdk090.scs" section=NN
+
+// Library name: comparator
+// Cell name: comparator_hvt
+// View name: schematic
+subckt comparator_hvt clk vdd vin vip von vop vss
+    NM1 (net9 vip net56 vss) gpdk090_nmos1v w=(1u) l=100n as=200f ad=160f \
+        ps=1.73333u pd=1.32u m=(1)*(6) simM=(1)*(6)
+    NM0 (net21 vin net56 vss) gpdk090_nmos1v w=(1u) l=100n as=200f ad=160f \
+        ps=1.73333u pd=1.32u m=(1)*(6) simM=(1)*(6)
+    NM6 (vop net13 vss vss) gpdk090_nmos1v_hvt w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    NM5 (von net49 vss vss) gpdk090_nmos1v_hvt w=(240n) l=100n as=67.2f \
+        ad=67.2f ps=1.04u pd=1.04u m=(1)*(1) simM=(1)*(1)
+    NM4 (net56 clk vss vss) gpdk090_nmos1v_hvt w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    NM3 (net13 net49 net9 vss) gpdk090_nmos1v_hvt w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    NM2 (net49 net13 net21 vss) gpdk090_nmos1v_hvt w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    PM7 (vop net13 vdd vdd) gpdk090_pmos1v_hvt w=(480n) l=100n as=134.4f \
+        ad=134.4f ps=1.52u pd=1.52u m=(1)*(1) simM=(1)*(1)
+    PM6 (von net49 vdd vdd) gpdk090_pmos1v_hvt w=(480n) l=100n as=134.4f \
+        ad=134.4f ps=1.52u pd=1.52u m=(1)*(1) simM=(1)*(1)
+    PM5 (net9 clk vdd vdd) gpdk090_pmos1v_hvt w=(500n) l=100n as=140f \
+        ad=140f ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM4 (net13 clk vdd vdd) gpdk090_pmos1v_hvt w=(500n) l=100n as=140f \
+        ad=140f ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM3 (net49 clk vdd vdd) gpdk090_pmos1v_hvt w=(500n) l=100n as=140f \
+        ad=140f ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM2 (net21 clk vdd vdd) gpdk090_pmos1v_hvt w=(500n) l=100n as=140f \
+        ad=140f ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM1 (net13 net49 vdd vdd) gpdk090_pmos1v_hvt w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    PM0 (net49 net13 vdd vdd) gpdk090_pmos1v_hvt w=(1u) l=100n as=280f \
+        ad=280f ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+ends comparator_hvt
+// End of subcircuit definition.
+
+// Library name: comparator
+// Cell name: comparator_hvt_tb
+// View name: schematic
+C1 (vop 0) capacitor c=10f
+C0 (von 0) capacitor c=10f
+V3 (vdd 0) vsource dc=vdd type=dc
+V2 (vss 0) vsource dc=0 type=dc
+V0 (vin 0) vsource dc=vcm type=dc
+V5 (clk 0) vsource type=pulse val0=0 val1=vdd period=100n delay=50n \
+        rise=50p fall=50p width=49.95n
+V1 (vip 0) vsource dc=vcm-20m type=pwl wave=[ 0 (vcm-20m) 2u (vcm+20m) ]
+I0 (clk vdd vin vip von vop vss) comparator_hvt
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=8u errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+save V3:p 
+saveOptions options save=allpub

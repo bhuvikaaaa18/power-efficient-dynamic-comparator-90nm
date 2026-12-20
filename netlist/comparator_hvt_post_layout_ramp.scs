@@ -1,0 +1,852 @@
+// Generated for: spectre
+// Generated on: Dec 19 20:57:02 2026
+// Design library name: comparator
+// Design cell name: comparator_hvt_tb
+// Design view name: config
+simulator lang=spectre
+global 0
+parameters vcm=0.6 vdd=1.2 vdiff=1
+include "gpdk090.scs" section=NN
+
+// Library name: comparator
+// Cell name: comparator_hvt
+// View name: av_extracted
+// Inherited view list: spectre cmos_sch cmos.sch schematic veriloga ahdl
+subckt comparator_hvt clk vdd vin vip von vop vss
+    c1 (von vdd) capacitor c=3.795e-17
+    c2 (\4\:net49 \8\:clk) capacitor c=2.843e-18
+    c3 (vdd \9\:clk) capacitor c=4.582e-18
+    c4 (clk vip) capacitor c=1.485e-17
+    c5 (vdd \17\:net13) capacitor c=2.279e-18
+    c6 (vdd \19\:net49) capacitor c=2.279e-18
+    c7 (vdd \12\:clk) capacitor c=4.604e-18
+    c8 (vdd \5\:von) capacitor c=1.761e-16
+    c9 (vdd \9\:von) capacitor c=1.684e-16
+    c10 (vdd \1\:vss) capacitor c=7.729e-16
+    c11 (vdd \6\:net21) capacitor c=3.232e-18
+    c12 (vdd \15\:net49) capacitor c=2.02e-18
+    c13 (\10\:net49 \10\:clk) capacitor c=7.491e-18
+    c14 (\11\:clk \5\:net9) capacitor c=1.248e-17
+    c15 (vdd \5\:net13) capacitor c=2.02e-18
+    c16 (\4\:net13 \14\:clk) capacitor c=3.407e-18
+    c17 (vdd \10\:net9) capacitor c=2.263e-18
+    c18 (\2\:clk \1\:vss) capacitor c=1.054e-16
+    c19 (\10\:net56 \7\:vip) capacitor c=1.525e-17
+    c20 (\4\:net56 \8\:vip) capacitor c=2.434e-18
+    c21 (\4\:net21 \9\:vin) capacitor c=1.772e-18
+    c22 (\7\:net13 \8\:net49) capacitor c=2.93e-17
+    c23 (\1\:vop \12\:net13) capacitor c=1.046e-17
+    c24 (\14\:net49 vdd) capacitor c=4.979e-18
+    c25 (\4\:net13 vdd) capacitor c=7.667e-18
+    c26 (\3\:clk \1\:vss) capacitor c=1.358e-16
+    c27 (\7\:clk \1\:vss) capacitor c=2.253e-16
+    c28 (\7\:net49 \7\:net13) capacitor c=2.542e-17
+    c29 (clk \1\:vss) capacitor c=6.543e-17
+    c30 (vop \16\:net13) capacitor c=1.734e-18
+    c31 (\5\:net49 \1\:vss) capacitor c=5.946e-17
+    c32 (\4\:net13 \7\:vdd) capacitor c=2.054e-17
+    c33 (\9\:net49 \17\:net13) capacitor c=3.555e-18
+    c34 (\8\:clk \1\:vss) capacitor c=1.633e-17
+    c35 (vin \1\:vss) capacitor c=9.937e-17
+    c36 (\5\:net49 \7\:vdd) capacitor c=1.057e-17
+    c37 (\10\:clk \17\:net13) capacitor c=3.379e-18
+    c38 (vip \1\:vss) capacitor c=8.611e-17
+    c39 (\17\:net13 \19\:net49) capacitor c=4.088e-18
+    c40 (\4\:net56 \2\:vip) capacitor c=4.636e-18
+    c41 (\6\:net49 \7\:vdd) capacitor c=4.088e-17
+    c42 (\11\:clk \7\:net13) capacitor c=4.934e-17
+    c43 (\4\:vop \12\:net13) capacitor c=8.461e-18
+    c44 (\19\:net49 \14\:clk) capacitor c=4.173e-18
+    c45 (von \1\:vss) capacitor c=9.158e-17
+    c46 (\8\:net49 \7\:vdd) capacitor c=6.869e-17
+    c47 (\7\:net49 \1\:vss) capacitor c=6.158e-17
+    c48 (\8\:clk \7\:vdd) capacitor c=1.249e-16
+    c49 (vop \1\:vss) capacitor c=1.237e-16
+    c50 (\7\:net49 \7\:vdd) capacitor c=1.54e-17
+    c51 (\7\:net13 \1\:vss) capacitor c=1.946e-18
+    c52 (\5\:net9 \1\:vss) capacitor c=1.32e-16
+    c53 (\5\:net49 \5\:net21) capacitor c=1.828e-17
+    c54 (\13\:clk \7\:vdd) capacitor c=6.965e-17
+    c55 (\4\:net56 \3\:vip) capacitor c=2.09e-17
+    c56 (\7\:net13 \7\:vdd) capacitor c=1.587e-16
+    c57 (\6\:clk \1\:vss) capacitor c=2.039e-16
+    c58 (\6\:net9 \1\:vss) capacitor c=4.75e-17
+    c59 (\7\:vin \2\:clk) capacitor c=4.107e-18
+    c60 (\5\:von \4\:net49) capacitor c=2.115e-18
+    c61 (\11\:clk \1\:vss) capacitor c=1.967e-17
+    c62 (\9\:clk \5\:von) capacitor c=4.737e-18
+    c63 (\9\:net49 \12\:net21) capacitor c=3.477e-18
+    c64 (\11\:clk \7\:vdd) capacitor c=4.7e-17
+    c65 (\9\:von \1\:vss) capacitor c=1.837e-17
+    c66 (\7\:vip \11\:vin) capacitor c=2.349e-18
+    c67 (\10\:clk \5\:von) capacitor c=4.827e-18
+    c68 (\10\:net56 \12\:vin) capacitor c=2.359e-18
+    c69 (\9\:von \7\:vdd) capacitor c=2.537e-16
+    c70 (\17\:net13 \5\:von) capacitor c=1.347e-17
+    c71 (\4\:net56 \4\:vip) capacitor c=1.752e-17
+    c72 (\4\:vop \11\:net13) capacitor c=1.735e-17
+    c73 (\6\:net49 \10\:clk) capacitor c=4.692e-18
+    c74 (\4\:net49 \7\:vdd) capacitor c=3.455e-17
+    c75 (\4\:net21 \3\:vin) capacitor c=8.182e-18
+    c76 (\3\:vip \1\:vss) capacitor c=7.139e-17
+    c77 (\8\:net49 \14\:net13) capacitor c=2.917e-17
+    c78 (\7\:vip \10\:vin) capacitor c=2.349e-18
+    c79 (\17\:net13 \8\:net49) capacitor c=2.903e-18
+    c80 (\9\:clk \7\:vdd) capacitor c=3.329e-17
+    c81 (\10\:net56 \11\:vin) capacitor c=6.375e-18
+    c82 (\4\:vip \1\:vss) capacitor c=3.937e-17
+    c83 (\10\:clk \7\:vdd) capacitor c=5.26e-17
+    c84 (\7\:net13 \19\:net49) capacitor c=1.041e-17
+    c85 (\5\:vip \1\:vss) capacitor c=3.937e-17
+    c86 (\17\:net13 \7\:vdd) capacitor c=3.632e-17
+    c87 (\4\:net21 \4\:vin) capacitor c=2.266e-17
+    c88 (\19\:net49 \9\:von) capacitor c=1.347e-17
+    c89 (\6\:vip \1\:vss) capacitor c=3.963e-17
+    c90 (\19\:net49 \7\:vdd) capacitor c=3.882e-17
+    c91 (\2\:net49 \8\:clk) capacitor c=1.623e-18
+    c92 (\7\:vip \9\:vin) capacitor c=2.349e-18
+    c93 (\7\:net49 \14\:net13) capacitor c=7.989e-18
+    c94 (\14\:clk \9\:von) capacitor c=4.741e-18
+    c95 (\7\:vip \1\:vss) capacitor c=1.918e-16
+    c96 (\4\:vin \7\:clk) capacitor c=1.086e-17
+    c97 (\10\:net56 \10\:vin) capacitor c=6.375e-18
+    c98 (\1\:vop \1\:vss) capacitor c=4.344e-17
+    c99 (\14\:clk \7\:vdd) capacitor c=2.578e-17
+    c100 (\12\:clk \9\:von) capacitor c=4.965e-18
+    c101 (\5\:net56 \5\:vip) capacitor c=1.751e-17
+    c102 (\2\:vin \12\:vip) capacitor c=4.556e-18
+    c103 (\5\:net49 \7\:clk) capacitor c=9.768e-18
+    c104 (\6\:net9 \2\:vin) capacitor c=1.31e-18
+    c105 (\4\:vop \1\:vss) capacitor c=5.308e-18
+    c106 (\12\:clk \7\:vdd) capacitor c=6.002e-17
+    c107 (\4\:net21 \5\:vin) capacitor c=2.249e-17
+    c108 (\5\:net49 \8\:clk) capacitor c=2.748e-17
+    c109 (\4\:net56 \1\:vss) capacitor c=2.002e-17
+    c110 (\15\:net13 \7\:net49) capacitor c=5.629e-18
+    c111 (\1\:vip \12\:vin) capacitor c=2.337e-18
+    c112 (\11\:net13 \7\:vdd) capacitor c=4.22e-17
+    c113 (\5\:net56 \1\:vss) capacitor c=1.4e-17
+    c114 (\5\:vin \7\:clk) capacitor c=1.945e-17
+    c115 (\3\:net49 \1\:vss) capacitor c=3.526e-17
+    c116 (\7\:vip \8\:vin) capacitor c=2.337e-18
+    c117 (\4\:von \1\:vss) capacitor c=6.448e-17
+    c118 (\9\:net56 \9\:vin) capacitor c=6.375e-18
+    c119 (\4\:net21 \6\:clk) capacitor c=4.101e-18
+    c120 (\6\:net56 \1\:vss) capacitor c=1.854e-17
+    c121 (\15\:net13 \1\:vss) capacitor c=4.433e-17
+    c122 (\4\:vop \7\:vdd) capacitor c=6.729e-18
+    c123 (\20\:net49 \7\:net13) capacitor c=1.94e-17
+    c124 (\5\:net56 \6\:vip) capacitor c=1.752e-17
+    c125 (\15\:net13 \7\:vdd) capacitor c=6.709e-18
+    c126 (\6\:net9 \12\:vip) capacitor c=5.252e-18
+    c127 (\6\:clk \20\:net49) capacitor c=1.097e-17
+    c128 (\7\:net56 \1\:vss) capacitor c=2.109e-17
+    c129 (\4\:net21 \15\:net13) capacitor c=1.746e-18
+    c130 (\8\:clk \6\:net49) capacitor c=4.688e-17
+    c131 (\4\:clk \1\:vss) capacitor c=1.317e-16
+    c132 (\11\:clk \20\:net49) capacitor c=2.763e-18
+    c133 (\5\:net21 \15\:net13) capacitor c=7.522e-18
+    c134 (\2\:net49 \1\:vss) capacitor c=3.009e-17
+    c135 (\8\:net56 \1\:vss) capacitor c=1.82e-17
+    c136 (\10\:net56 \1\:vip) capacitor c=6.847e-18
+    c137 (\20\:net49 \1\:vss) capacitor c=4.851e-17
+    c138 (\4\:von \7\:vdd) capacitor c=4.519e-17
+    c139 (\6\:vin \7\:clk) capacitor c=2.054e-17
+    c140 (\5\:clk \1\:vss) capacitor c=2.015e-16
+    c141 (\8\:net56 \8\:vin) capacitor c=3.315e-18
+    c142 (\7\:vip \2\:vin) capacitor c=2.337e-18
+    c143 (\9\:net56 \1\:vss) capacitor c=1.286e-17
+    c144 (\9\:net56 \8\:vin) capacitor c=2.996e-18
+    c145 (\16\:net13 \1\:vss) capacitor c=2.982e-17
+    c146 (\12\:net13 \13\:clk) capacitor c=2.317e-18
+    c147 (\3\:net49 \7\:clk) capacitor c=2.157e-18
+    c148 (\5\:net21 \6\:vin) capacitor c=1.858e-17
+    c149 (\10\:net56 \1\:vss) capacitor c=2.466e-17
+    c150 (\6\:net9 \11\:vip) capacitor c=5.607e-18
+    c151 (\1\:vop \16\:net13) capacitor c=1.028e-17
+    c152 (\12\:vin \1\:vss) capacitor c=2.692e-17
+    c153 (\2\:net49 \7\:vdd) capacitor c=2.758e-18
+    c154 (vop \12\:net13) capacitor c=6.358e-19
+    c155 (\11\:vin \1\:vss) capacitor c=1.741e-17
+    c156 (\11\:clk \12\:net13) capacitor c=2.514e-18
+    c157 (\3\:vin \6\:clk) capacitor c=3.637e-17
+    c158 (\7\:vin \7\:clk) capacitor c=4.947e-17
+    c159 (\7\:net56 \2\:vin) capacitor c=3.315e-18
+    c160 (\8\:net56 \2\:vin) capacitor c=3.028e-18
+    c161 (\10\:vin \1\:vss) capacitor c=1.683e-17
+    c162 (\4\:vin \6\:clk) capacitor c=9.13e-18
+    c163 (\9\:net49 \7\:vdd) capacitor c=1.421e-17
+    c164 (\5\:net21 \7\:vin) capacitor c=3.244e-17
+    c165 (\5\:net9 \10\:vip) capacitor c=6.062e-18
+    c166 (\7\:clk \15\:net13) capacitor c=7.799e-18
+    c167 (\8\:net49 \4\:net13) capacitor c=2.073e-18
+    c168 (\9\:vin \1\:vss) capacitor c=1.696e-17
+    c169 (\10\:net49 \7\:vdd) capacitor c=4.96e-17
+    c170 (\6\:net56 \7\:vip) capacitor c=2.885e-17
+    c171 (\14\:net49 \7\:vdd) capacitor c=9.552e-18
+    c172 (\8\:vin \1\:vss) capacitor c=1.713e-17
+    c173 (\1\:clk \1\:vip) capacitor c=9.22e-18
+    c174 (\4\:net21 \1\:vss) capacitor c=3.229e-17
+    c175 (\6\:net56 \12\:vip) capacitor c=2.869e-18
+    c176 (\12\:net13 \12\:clk) capacitor c=3.964e-18
+    c177 (\2\:vin \1\:vss) capacitor c=2.977e-17
+    c178 (\5\:net21 \1\:vss) capacitor c=1.203e-16
+    c179 (\14\:net49 \10\:clk) capacitor c=1.145e-17
+    c180 (\5\:net9 \9\:vip) capacitor c=6.651e-18
+    c181 (\12\:vip \1\:vss) capacitor c=2.446e-17
+    c182 (\4\:net13 \13\:clk) capacitor c=2.89e-18
+    c183 (\2\:clk \1\:vin) capacitor c=3.056e-17
+    c184 (\7\:net56 \7\:vip) capacitor c=1.558e-17
+    c185 (\11\:vip \1\:vss) capacitor c=1.928e-17
+    c186 (\5\:net56 \11\:vip) capacitor c=2.434e-18
+    c187 (\7\:net13 \13\:clk) capacitor c=1.727e-17
+    c188 (\4\:von \2\:net49) capacitor c=1.787e-17
+    c189 (\10\:vip \1\:vss) capacitor c=2.152e-17
+    c190 (\3\:clk \1\:vip) capacitor c=2.699e-17
+    c191 (\9\:net49 \14\:net13) capacitor c=2.496e-17
+    c192 (\12\:net13 \1\:vss) capacitor c=1.201e-16
+    c193 (\5\:net21 \12\:vin) capacitor c=2.138e-18
+    c194 (\9\:vip \1\:vss) capacitor c=2.167e-17
+    c195 (\5\:net9 \8\:vip) capacitor c=6.062e-18
+    c196 (\4\:von \4\:net49) capacitor c=6.001e-18
+    c197 (\8\:vip \1\:vss) capacitor c=2.231e-17
+    c198 (\8\:net56 \7\:vip) capacitor c=1.371e-17
+    c199 (\3\:vin \1\:vss) capacitor c=4.291e-17
+    c200 (\5\:net9 \12\:net13) capacitor c=4.999e-18
+    c201 (\5\:net56 \10\:vip) capacitor c=2.434e-18
+    c202 (\2\:vip \1\:vss) capacitor c=4.328e-17
+    c203 (\4\:net21 \7\:clk) capacitor c=6.548e-18
+    c204 (\4\:vin \1\:vss) capacitor c=2.083e-17
+    c205 (\6\:net9 \20\:net49) capacitor c=2.143e-18
+    c206 (\5\:net21 \11\:vin) capacitor c=1.862e-18
+    c207 (\10\:net49 \14\:net13) capacitor c=1.833e-17
+    c208 (\14\:net49 \5\:von) capacitor c=6.192e-18
+    c209 (\4\:clk \7\:vip) capacitor c=1.425e-17
+    c210 (\5\:vin \1\:vss) capacitor c=2.046e-17
+    c211 (\12\:net13 \7\:vdd) capacitor c=3.078e-17
+    c212 (\5\:von \7\:vdd) capacitor c=3.733e-16
+    c213 (\9\:net56 \7\:vss) capacitor c=3.642e-18
+    c214 (\1\:clk \1\:vss) capacitor c=6.913e-17
+    c215 (\6\:vin \1\:vss) capacitor c=2.293e-17
+    c216 (\5\:net9 \6\:clk) capacitor c=6.788e-17
+    c217 (\9\:net56 \7\:vip) capacitor c=1.258e-17
+    c218 (\4\:net56 \9\:vip) capacitor c=2.434e-18
+    c219 (\1\:vin \1\:vss) capacitor c=1.446e-16
+    c220 (\5\:net21 \7\:clk) capacitor c=4.618e-17
+    c221 (\7\:vin \1\:vss) capacitor c=1.079e-16
+    c222 (\4\:net21 \10\:vin) capacitor c=1.772e-18
+    c223 (\6\:net9 \6\:clk) capacitor c=3.616e-17
+    c224 (\4\:net13 \19\:net49) capacitor c=2.853e-17
+    c225 (\4\:net13 \9\:von) capacitor c=6.823e-18
+    c226 (\14\:net13 \7\:vdd) capacitor c=9.073e-17
+    c227 (\1\:vip \1\:vss) capacitor c=2.369e-16
+    c228 (\17\:net49 \7\:clk) capacitor c=3.06e-18
+    c229 (\18\:net56 \1\:vss) capacitor c=1.77e-18
+    c230 (\10\:vss \4\:clk) capacitor c=9.58e-18
+    c231 (\17\:vdd \19\:net49) capacitor c=4.449e-18
+    c232 (\30\:net56 \4\:net21) capacitor c=6.41e-18
+    c233 (\24\:net56 \8\:vin) capacitor c=3.117e-18
+    c234 (\4\:net13 \11\:vdd) capacitor c=3.531e-18
+    c235 (\21\:net56 \11\:vip) capacitor c=2.895e-18
+    c236 (\2\:net21 \1\:vss) capacitor c=1.556e-17
+    c237 (\2\:net56 \1\:vss) capacitor c=2.331e-17
+    c238 (vdd net13) capacitor c=2.02e-18
+    c239 (\12\:net49 \14\:net13) capacitor c=1.701e-18
+    c240 (\5\:net9 \5\:vss) capacitor c=2.229e-17
+    c241 (\10\:vss \9\:net56) capacitor c=2.669e-18
+    c242 (\3\:clk \15\:vss) capacitor c=3.655e-17
+    c243 (\5\:net49 \7\:net21) capacitor c=2.961e-17
+    c244 (net49 \7\:clk) capacitor c=2.238e-18
+    c245 (\2\:vss \2\:vip) capacitor c=9.057e-18
+    c246 (\11\:net9 \5\:vdd) capacitor c=2.486e-17
+    c247 (\5\:vss \12\:net13) capacitor c=4.459e-18
+    c248 (net49 \8\:clk) capacitor c=2.29e-18
+    c249 (\11\:net9 \14\:clk) capacitor c=3.661e-18
+    c250 (\12\:net56 \16\:net21) capacitor c=4.106e-17
+    c251 (\6\:net56 \17\:net9) capacitor c=3.283e-18
+    c252 (\2\:net21 \3\:vin) capacitor c=1.865e-17
+    c253 (\4\:net56 \2\:net9) capacitor c=6.567e-18
+    c254 (\8\:vss \7\:vip) capacitor c=3.704e-18
+    c255 (\10\:net21 \30\:net56) capacitor c=4.106e-17
+    c256 (\13\:vss \7\:clk) capacitor c=9.187e-18
+    c257 (\16\:net21 \11\:vin) capacitor c=1.618e-17
+    c258 (\10\:net56 \10\:net21) capacitor c=3.414e-18
+    c259 (\4\:net56 \14\:net9) capacitor c=3.224e-18
+    c260 (\27\:net56 \7\:vip) capacitor c=3.387e-18
+    c261 (\2\:net21 \24\:net56) capacitor c=4.298e-17
+    c262 (\16\:net21 \33\:net56) capacitor c=4.106e-17
+    c263 (\21\:net56 \1\:vss) capacitor c=3.95e-18
+    c264 (\33\:net56 \11\:vin) capacitor c=1.694e-17
+    c265 (\12\:net49 \7\:vdd) capacitor c=1.679e-17
+    c266 (\7\:net21 \10\:net49) capacitor c=6.739e-18
+    c267 (\5\:vss \2\:vip) capacitor c=2.017e-18
+    c268 (\2\:net56 \5\:vss) capacitor c=4.849e-18
+    c269 (\24\:net56 \6\:clk) capacitor c=1.81e-18
+    c270 (\30\:net56 \8\:vin) capacitor c=1.673e-17
+    c271 (\8\:net56 \2\:net21) capacitor c=7.367e-18
+    c272 (\8\:net9 \1\:vss) capacitor c=4.493e-17
+    c273 (\2\:net9 \9\:vip) capacitor c=3.355e-18
+    c274 (\2\:vdd \4\:vop) capacitor c=2.406e-17
+    c275 (\2\:net21 \6\:clk) capacitor c=3.982e-18
+    c276 (\17\:vdd \5\:von) capacitor c=9.131e-18
+    c277 (\24\:net56 \1\:vss) capacitor c=5.04e-18
+    c278 (\8\:net9 \6\:clk) capacitor c=1.502e-17
+    c279 (\17\:net49 \7\:vdd) capacitor c=2.279e-18
+    c280 (\2\:net9 \3\:vip) capacitor c=1.31e-18
+    c281 (\15\:vss \12\:vin) capacitor c=7.027e-18
+    c282 (\17\:net49 \13\:net21) capacitor c=4.491e-17
+    c283 (\21\:net56 \6\:net9) capacitor c=8.577e-18
+    c284 (\14\:net9 \10\:vip) capacitor c=1.673e-17
+    c285 (\14\:vdd \4\:net13) capacitor c=4.684e-17
+    c286 (\15\:net56 \10\:vip) capacitor c=3.071e-18
+    c287 (\7\:net21 \9\:clk) capacitor c=1.648e-17
+    c288 (\11\:net9 \1\:vss) capacitor c=9.326e-18
+    c289 (\20\:vdd \10\:clk) capacitor c=1.75e-17
+    c290 (\15\:net56 \5\:net9) capacitor c=8.577e-18
+    c291 (\10\:net21 \10\:vin) capacitor c=1.601e-17
+    c292 (\22\:vdd \10\:clk) capacitor c=3.583e-18
+    c293 (\27\:net56 \1\:vss) capacitor c=1.464e-17
+    c294 (\2\:net9 \5\:vss) capacitor c=7.813e-18
+    c295 (\13\:vss \3\:net49) capacitor c=1.185e-17
+    c296 (\33\:net56 \4\:net21) capacitor c=3.16e-18
+    c297 (\8\:vdd \14\:clk) capacitor c=3.7e-18
+    c298 (\15\:net56 \2\:vip) capacitor c=4.018e-18
+    c299 (\17\:net9 \10\:vip) capacitor c=3.355e-18
+    c300 (\8\:vss \27\:net56) capacitor c=4.491e-17
+    c301 (\18\:net56 \10\:vip) capacitor c=1.592e-17
+    c302 (\21\:net56 \2\:vin) capacitor c=3.687e-18
+    c303 (\7\:net21 \1\:vss) capacitor c=4.842e-18
+    c304 (\7\:net21 \6\:net49) capacitor c=5.314e-17
+    c305 (\11\:vdd \14\:clk) capacitor c=1.41e-17
+    c306 (\17\:net9 \18\:net56) capacitor c=4.298e-17
+    c307 (\17\:net9 \2\:vin) capacitor c=1.588e-18
+    c308 (\2\:net21 \9\:vin) capacitor c=3.728e-18
+    c309 (\7\:von \1\:vss) capacitor c=6.58e-18
+    c310 (\14\:net9 \1\:vss) capacitor c=4.612e-18
+    c311 (\2\:net56 \8\:vip) capacitor c=3.412e-18
+    c312 (\17\:net49 \15\:net13) capacitor c=3.332e-17
+    c313 (\13\:net21 \9\:net49) capacitor c=1.697e-18
+    c314 (\24\:net56 \2\:vin) capacitor c=1.952e-17
+    c315 (\33\:net56 \10\:net21) capacitor c=4.106e-17
+    c316 (\16\:net21 \10\:vin) capacitor c=3.102e-18
+    c317 (\9\:net13 \1\:vss) capacitor c=1.354e-17
+    c318 (\11\:net9 \8\:vdd) capacitor c=2.894e-17
+    c319 (\30\:net56 \1\:vss) capacitor c=1.923e-18
+    c320 (\14\:vdd \7\:net13) capacitor c=1.548e-18
+    c321 (\11\:net9 \12\:clk) capacitor c=3.497e-17
+    c322 (\11\:vdd \13\:clk) capacitor c=3.7e-18
+    c323 (\12\:net49 \10\:clk) capacitor c=4.041e-18
+    c324 (\6\:net49 \20\:vdd) capacitor c=2.269e-18
+    c325 (\6\:net9 \9\:net13) capacitor c=2.119e-18
+    c326 (\12\:net56 \12\:vin) capacitor c=2.334e-17
+    c327 (\7\:net21 \25\:vdd) capacitor c=2.64e-17
+    c328 (\5\:net21 \17\:net49) capacitor c=3.304e-17
+    c329 (\30\:net56 \10\:vin) capacitor c=3.355e-18
+    c330 (\10\:net21 \1\:vss) capacitor c=1.66e-18
+    c331 (\10\:vss \7\:vip) capacitor c=3.688e-18
+    c332 (\2\:von \7\:vdd) capacitor c=7.28e-18
+    c333 (\5\:net56 \14\:net9) capacitor c=3.283e-18
+    c334 (\10\:vss \10\:net56) capacitor c=3.183e-18
+    c335 (\17\:net9 \1\:vss) capacitor c=3.334e-18
+    c336 (\13\:vss \1\:vin) capacitor c=4.413e-17
+    c337 (\2\:net13 \11\:vdd) capacitor c=2.462e-17
+    c338 (\33\:net56 \10\:vin) capacitor c=1.673e-17
+    c339 (\9\:net13 \6\:clk) capacitor c=1.842e-17
+    c340 (\5\:von \28\:vdd) capacitor c=2.068e-17
+    c341 (\6\:net49 \22\:vdd) capacitor c=3.109e-18
+    c342 (\8\:net9 \3\:vin) capacitor c=1.026e-17
+    c343 (\33\:net56 \1\:vss) capacitor c=1.928e-18
+    c344 (\30\:net56 \2\:vin) capacitor c=4.328e-18
+    c345 (\15\:vss \12\:net56) capacitor c=6.882e-17
+    c346 (\2\:net13 \7\:vdd) capacitor c=1.096e-17
+    c347 (\2\:net9 \8\:vip) capacitor c=1.694e-17
+    c348 (\7\:net21 \8\:clk) capacitor c=4.827e-17
+    c349 (\13\:net21 \1\:vss) capacitor c=2.761e-17
+    c350 (\5\:vss \1\:vop) capacitor c=1.606e-17
+    c351 (\7\:net21 \15\:net13) capacitor c=1.601e-18
+    c352 (\25\:vdd \8\:clk) capacitor c=5.189e-18
+    c353 (\12\:net49 vdd) capacitor c=8.044e-18
+    c354 (\14\:vdd \9\:von) capacitor c=9.155e-18
+    c355 (\11\:net9 \12\:net13) capacitor c=2.319e-17
+    c356 (\28\:vdd \4\:net49) capacitor c=1.341e-17
+    c357 (\10\:net21 \9\:vin) capacitor c=1.601e-17
+    c358 (\15\:net56 \2\:net9) capacitor c=4.298e-17
+    c359 (vdd \7\:net21) capacitor c=5.098e-18
+    c360 (\14\:net9 \9\:vip) capacitor c=1.673e-17
+    c361 (\8\:net9 \7\:net49) capacitor c=2.529e-18
+    c362 (\27\:net56 \4\:clk) capacitor c=2.605e-17
+    c363 (\11\:net9 \7\:vdd) capacitor c=3.997e-17
+    c364 (\18\:net56 \5\:net9) capacitor c=4.324e-18
+    c365 (\9\:net13 \20\:net49) capacitor c=3.042e-17
+    c366 (\13\:vss \2\:clk) capacitor c=7.514e-17
+    c367 (\14\:vdd \17\:net13) capacitor c=4.449e-18
+    c368 (\13\:net21 \14\:net13) capacitor c=1.808e-18
+    c369 (\2\:net13 vdd) capacitor c=4.557e-18
+    c370 (\7\:net21 \7\:vdd) capacitor c=7.381e-17
+    c371 (\15\:net56 \9\:vip) capacitor c=1.609e-17
+    c372 (\12\:net49 \17\:vdd) capacitor c=4.695e-17
+    c373 (\13\:net21 \15\:net13) capacitor c=2.584e-17
+    c374 (\16\:net21 \1\:vss) capacitor c=3.408e-18
+    c375 (\18\:net56 \12\:vip) capacitor c=4.067e-18
+    c376 (\2\:vdd \12\:clk) capacitor c=1.097e-17
+    c377 (\14\:vdd \8\:net49) capacitor c=4.116e-18
+    c378 (\11\:clk \11\:net9) capacitor c=5.732e-17
+    c379 (\17\:vdd \17\:net13) capacitor c=2.412e-17
+    c380 (\2\:net21 \8\:vin) capacitor c=1.805e-17
+    c381 (\12\:net56 \1\:vip) capacitor c=9.702e-18
+    c382 (\4\:von net49) capacitor c=1.111e-17
+    c383 (\11\:net9 vdd) capacitor c=1.615e-18
+    c384 (\5\:vdd \12\:clk) capacitor c=1.448e-17
+    c385 (\30\:net56 \2\:net21) capacitor c=4.106e-17
+    c386 (\33\:net56 \5\:net21) capacitor c=3.249e-18
+    c387 (\5\:vss \16\:net13) capacitor c=1.336e-17
+    c388 (\21\:net56 \17\:net9) capacitor c=4.298e-17
+    c389 (\17\:net9 \12\:vip) capacitor c=1.887e-17
+    c390 (\14\:net9 \15\:net56) capacitor c=4.298e-17
+    c391 (\18\:net56 \9\:vip) capacitor c=2.861e-18
+    c392 (\2\:clk \15\:vss) capacitor c=9.135e-18
+    c393 (\12\:net49 \17\:net13) capacitor c=2.528e-17
+    c394 (\2\:von \4\:net49) capacitor c=1.629e-17
+    c395 (\21\:net56 \12\:vip) capacitor c=1.86e-17
+    c396 (\12\:net56 \5\:net21) capacitor c=9.028e-18
+    c397 (\7\:net21 \17\:net49) capacitor c=4.341e-18
+    c398 (\8\:vdd \12\:clk) capacitor c=5.826e-18
+    c399 (\28\:vdd \7\:net21) capacitor c=4.933e-17
+    c400 (\2\:net56 \2\:vip) capacitor c=2.754e-17
+    c401 (\2\:net13 \14\:clk) capacitor c=1.144e-17
+    c402 (\8\:vss \9\:net56) capacitor c=6.66e-18
+    c403 (\8\:net49 \17\:vdd) capacitor c=4.988e-18
+    c404 (\8\:net9 \9\:net13) capacitor c=4.491e-17
+    c405 (\11\:net9 \11\:net13) capacitor c=1.708e-18
+    c406 (\12\:net49 \5\:von) capacitor c=7.912e-18
+    c407 (\24\:net56 \12\:vip) capacitor c=3.493e-18
+    c408 (\33\:net56 \12\:vin) capacitor c=4.388e-18
+    c409 (\11\:net9 \2\:vdd) capacitor c=1.895e-17
+    c410 (\12\:net56 \11\:vin) capacitor c=2.984e-18
+    c411 (\5\:net56 \17\:net9) capacitor c=3.238e-18
+    c412 (\13\:vss net49) capacitor c=4.019e-18
+    c413 (\2\:net9 \2\:net56) capacitor c=4.298e-17
+    c414 (\30\:net56 \9\:vin) capacitor c=1.694e-17
+    c415 (\2\:net9 \1\:vss) capacitor c=3.233e-17
+    c416 (\9\:net13 \11\:clk) capacitor c=8.721e-18
+    c417 (\10\:net56 \16\:net21) capacitor c=6.537e-18
+    c418 (\2\:net56 \2\:vss) capacitor c=6.83e-17
+    c419 (\7\:von \13\:vss) capacitor c=1.443e-17
+    c420 (\2\:net9 \2\:vip) capacitor c=1.887e-17
+    c421 (\16\:net21 \12\:vin) capacitor c=1.801e-17
+    c422 (\12\:net56 \1\:vss) capacitor c=1.612e-17
+    c423 (\9\:net56 \10\:net21) capacitor c=3.367e-18
+    c424 (\12\:net56 \7\:vin) capacitor c=1.475e-18
+    c425 (\33\:net56 \9\:vin) capacitor c=3.094e-18
+    c426 (\9\:net49 \17\:vdd) capacitor c=5.03e-18
+    c427 (\13\:net21 \7\:clk) capacitor c=1.548e-17
+    c428 (\20\:vdd \14\:net49) capacitor c=2.453e-17
+    c429 (net49 \7\:net21) capacitor c=1.043e-17
+    c430 (\7\:von \3\:net49) capacitor c=9.799e-18
+    c431 (\28\:vdd \8\:clk) capacitor c=3.761e-18
+    c432 (\10\:net21 \8\:vin) capacitor c=2.887e-18
+    c433 (\7\:net49 \9\:net13) capacitor c=2.563e-18
+    c434 (\7\:net21 \14\:net13) capacitor c=2.693e-18
+    c435 (\20\:vdd \12\:net49) capacitor c=3.259e-18
+    c436 (\2\:vdd \12\:net13) capacitor c=4.618e-18
+    c437 (\15\:vss \7\:vin) capacitor c=3.022e-18
+    c438 (vin \13\:vss) capacitor c=7.622e-18
+    c439 (\8\:net9 \7\:net13) capacitor c=1.666e-18
+    c440 (\14\:net9 \8\:vip) capacitor c=3.094e-18
+    c441 (\2\:net13 \9\:von) capacitor c=5.684e-18
+    c442 (\22\:vdd \9\:clk) capacitor c=4.788e-18
+    c443 (\2\:net21 \2\:vin) capacitor c=2.383e-17
+    c444 (\15\:net56 \1\:vss) capacitor c=1.77e-18
+    c445 (\15\:vss \1\:vip) capacitor c=1.321e-17
+    c446 (\24\:net56 \8\:net9) capacitor c=6.28e-18
+    c447 (\25\:vdd \9\:clk) capacitor c=1.464e-17
+    c448 (\14\:net9 \11\:vip) capacitor c=3.094e-18
+    c449 (\2\:von \28\:vdd) capacitor c=2.406e-17
+    c450 (\17\:net49 \1\:vss) capacitor c=1.305e-17
+    c451 (\18\:net56 \6\:net9) capacitor c=4.289e-18
+    c452 (\2\:vss \3\:vip) capacitor c=7.076e-18
+    c453 (\8\:net9 \20\:net49) capacitor c=2.817e-17
+    c454 (\11\:vdd \19\:net49) capacitor c=2.187e-18
+    c455 (\28\:vdd \9\:clk) capacitor c=3.633e-18
+    c456 (\15\:net56 \8\:vip) capacitor c=1.592e-17
+    c457 (\8\:vss \4\:clk) capacitor c=2.773e-17
+    c458 (\18\:net56 \11\:vip) capacitor c=1.609e-17
+    c459 (\11\:net9 \13\:clk) capacitor c=1.196e-17
+    c460 (\13\:vss \3\:clk) capacitor c=2.253e-17
+    c461 (\28\:vdd net49) capacitor c=2.007e-18
+    c462 (net49 \1\:vss) capacitor c=7.063e-17
+    c463 (\7\:net21 \4\:net49) capacitor c=5.255e-18
+    c464 (\11\:net9 \7\:net13) capacitor c=1.279e-17
+    c465 (\14\:vdd \19\:net49) capacitor c=2.412e-17
+    c466 (\18\:net56 \14\:net9) capacitor c=4.298e-17
+    c467 (\17\:net9 \11\:vip) capacitor c=1.694e-17
+    c468 (net49 \7\:vdd) capacitor c=3.389e-18
+    c469 (\10\:net21 \11\:vin) capacitor c=2.887e-18
+    c470 (\2\:vdd \11\:net13) capacitor c=1.498e-17
+    c471 (\5\:vss \2\:vdd) capacitor c=2.448e-18
+    c472 (\20\:vdd \9\:clk) capacitor c=1.066e-18
+    c473 (vdd \14\:clk) capacitor c=1.856e-18
+    c474 (vdd \10\:clk) capacitor c=1.915e-18
+    c475 (\22\:vdd \8\:clk) capacitor c=2.239e-18
+    c476 (\8\:vdd \13\:clk) capacitor c=2.814e-18
+    c477 (\4\:von \28\:vdd) capacitor c=9.828e-19
+    c478 (\17\:vdd \14\:net13) capacitor c=1.181e-18
+    c479 (\11\:vdd \7\:net13) capacitor c=1.392e-18
+    c480 (vdd \11\:net49) capacitor c=1.05e-18
+    c481 (\12\:vip \6\:clk) capacitor c=1.466e-18
+    c482 (\9\:net49 \10\:clk) capacitor c=1.07e-18
+    c483 (\21\:net56 \6\:clk) capacitor c=1.121e-18
+    c484 (\8\:net56 \4\:clk) capacitor c=1.338e-18
+    c485 (\9\:net56 \4\:clk) capacitor c=1.495e-18
+    c486 (\4\:net21 \12\:vin) capacitor c=2.655e-19
+    c487 (\4\:net21 \2\:vin) capacitor c=3.09e-19
+    c488 (\16\:net21 \9\:vin) capacitor c=3.623e-19
+    c489 (\10\:net21 \2\:vin) capacitor c=4.194e-19
+    c490 (\10\:net21 \12\:vin) capacitor c=5.095e-19
+    c491 (\4\:net21 \11\:vin) capacitor c=5.13e-19
+    c492 (\4\:net21 \8\:vin) capacitor c=5.13e-19
+    c493 (\2\:net21 \10\:vin) capacitor c=5.511e-19
+    c494 (\5\:net21 \10\:vin) capacitor c=6.255e-19
+    c495 (\13\:net21 \5\:vin) capacitor c=8.836e-19
+    c496 (\30\:net56 \11\:vin) capacitor c=4.386e-19
+    c497 (\33\:net56 \5\:vin) capacitor c=6.902e-19
+    c498 (\30\:net56 \3\:vin) capacitor c=6.902e-19
+    c499 (\30\:net56 \4\:vin) capacitor c=6.96e-19
+    c500 (\33\:net56 \6\:vin) capacitor c=6.96e-19
+    c501 (\14\:net9 \2\:vip) capacitor c=5.077e-19
+    c502 (\14\:net9 \12\:vip) capacitor c=6.167e-19
+    c503 (\14\:net9 \4\:vip) capacitor c=6.269e-19
+    c504 (\17\:net9 \6\:vip) capacitor c=6.269e-19
+    c505 (\14\:net9 \5\:vip) capacitor c=6.322e-19
+    c506 (\17\:net9 \7\:vip) capacitor c=6.322e-19
+    c507 (\21\:net56 \10\:vip) capacitor c=3.528e-19
+    c508 (\2\:net56 \9\:vip) capacitor c=5.639e-19
+    c509 (\6\:net56 \11\:vip) capacitor c=6.722e-19
+    c510 (\4\:net56 \10\:vip) capacitor c=7.047e-19
+    c511 (\5\:net56 \9\:vip) capacitor c=7.047e-19
+    c512 (\7\:net56 \12\:vip) capacitor c=8.486e-19
+    c513 (\5\:net56 \12\:vip) capacitor c=9.356e-19
+    c514 (clk vss) capacitor c=2.391e-17
+    c515 (vin vss) capacitor c=9.203e-19
+    c516 (vip vss) capacitor c=8.958e-18
+    c517 (\10\:clk vss) capacitor c=1.713e-18
+    c518 (\19\:net49 vss) capacitor c=8.513e-19
+    c519 (\14\:clk vss) capacitor c=4.448e-19
+    c520 (\12\:clk vss) capacitor c=1.012e-18
+    c521 (\11\:net13 vss) capacitor c=1.944e-19
+    c522 (\3\:net49 vss) capacitor c=4.536e-19
+    c523 (\15\:net13 vss) capacitor c=7.127e-19
+    c524 (\4\:clk vss) capacitor c=5.6e-17
+    c525 (\10\:vin vss) capacitor c=4.04e-19
+    c526 (\9\:vin vss) capacitor c=5.928e-19
+    c527 (\8\:vin vss) capacitor c=4.04e-19
+    c528 (\12\:vip vss) capacitor c=1.283e-18
+    c529 (\11\:vip vss) capacitor c=1.68e-18
+    c530 (\10\:vip vss) capacitor c=6.979e-19
+    c531 (\9\:vip vss) capacitor c=4.386e-19
+    c532 (\8\:vip vss) capacitor c=5.639e-19
+    c533 (\2\:vip vss) capacitor c=1.145e-18
+    c534 (\5\:von vss) capacitor c=3.176e-18
+    c535 (\1\:clk vss) capacitor c=4.587e-17
+    c536 (\1\:vin vss) capacitor c=3.93e-18
+    c537 (\1\:vip vss) capacitor c=3.192e-17
+    c538 (\2\:clk vss) capacitor c=9.203e-19
+    c539 (\3\:clk vss) capacitor c=7.066e-17
+    c540 (\7\:net13 vss) capacitor c=1.024e-18
+    c541 (\6\:clk vss) capacitor c=2.154e-18
+    c542 (\9\:von vss) capacitor c=2.522e-18
+    c543 (\2\:von vss) capacitor c=1.727e-18
+    c544 (\4\:von vss) capacitor c=4.536e-19
+    c545 (\7\:von vss) capacitor c=3.93e-18
+    c546 (\2\:net49 vss) capacitor c=2.426e-18
+    c547 (\5\:clk vss) capacitor c=1.132e-16
+    c548 (\10\:net49 vss) capacitor c=7.127e-19
+    c549 (\17\:net49 vss) capacitor c=1.237e-18
+    c550 (\2\:net21 vss) capacitor c=2.93e-18
+    c551 (\4\:net21 vss) capacitor c=3.224e-19
+    c552 (\5\:net21 vss) capacitor c=5.26e-19
+    c553 (\7\:net21 vss) capacitor c=4.756e-18
+    c554 (\10\:net21 vss) capacitor c=1.259e-18
+    c555 (\16\:net21 vss) capacitor c=1.259e-18
+    c556 (\3\:vin vss) capacitor c=3.393e-19
+    c557 (\4\:vin vss) capacitor c=7.154e-19
+    c558 (\5\:vin vss) capacitor c=3.372e-19
+    c559 (\6\:vin vss) capacitor c=1.45e-18
+    c560 (\7\:vin vss) capacitor c=1.099e-19
+    c561 (\7\:clk vss) capacitor c=1.904e-18
+    c562 (\13\:clk vss) capacitor c=8.513e-19
+    c563 (\2\:net9 vss) capacitor c=4.386e-19
+    c564 (\6\:net9 vss) capacitor c=3.393e-19
+    c565 (\8\:net9 vss) capacitor c=3.782e-19
+    c566 (\11\:net9 vss) capacitor c=2.381e-18
+    c567 (\17\:net9 vss) capacitor c=4.386e-19
+    c568 (\3\:vip vss) capacitor c=6.575e-19
+    c569 (\7\:vip vss) capacitor c=2.569e-18
+    c570 (\4\:net56 vss) capacitor c=2.389e-19
+    c571 (\5\:net56 vss) capacitor c=2.389e-19
+    c572 (\6\:net56 vss) capacitor c=2.593e-19
+    c573 (\12\:net56 vss) capacitor c=4.04e-19
+    c574 (\15\:net56 vss) capacitor c=3.528e-19
+    c575 (\18\:net56 vss) capacitor c=1.391e-18
+    c576 (\24\:net56 vss) capacitor c=4.04e-19
+    c577 (\27\:net56 vss) capacitor c=6.188e-18
+    c578 (\33\:net56 vss) capacitor c=4.04e-19
+    c579 (\5\:vdd vss) capacitor c=1.418e-19
+    c580 (\8\:vdd vss) capacitor c=1.024e-18
+    c581 (\11\:vdd vss) capacitor c=1.012e-18
+    c582 (\14\:vdd vss) capacitor c=4.448e-19
+    c583 (\25\:vdd vss) capacitor c=1.78e-18
+    c584 (\28\:vdd vss) capacitor c=2.657e-18
+    ri2 (\2\:von \4\:von) resistor r=0.6236 c=0
+    ri3 (\4\:von \5\:von) resistor r=12.132 c=0
+    ri4 (\4\:von \7\:von) resistor r=0.3036 c=0
+    ri6 (\1\:von \2\:von) resistor r=15 c=0
+    ri7 (\6\:von \7\:von) resistor r=15 c=0
+    ri8 (clk \1\:clk) resistor r=10.3002 c=0
+    ri9 (vin \1\:vin) resistor r=10.3069 c=0
+    ri10 (vip \1\:vip) resistor r=10.3202 c=0
+    ri11 (\2\:clk \3\:clk) resistor r=22.2181 c=0
+    ri12 (\5\:net49 net49) resistor r=10.8133 c=0
+    ri13 (\7\:net49 \8\:net49) resistor r=10.5816 c=0
+    ri14 (\8\:net49 \9\:net49) resistor r=0.5398 c=0
+    ri15 (\9\:net49 \10\:net49) resistor r=0.3133 c=0
+    ri16 (\10\:net49 \6\:net49) resistor r=0.8355 c=0
+    ri17 (\9\:net49 \12\:net49) resistor r=0.6206 c=0
+    ri19 (\12\:net49 \14\:net49) resistor r=0.122 c=0
+    ri20 (\14\:net49 \15\:net49) resistor r=7.5 c=0
+    ri21 (\10\:net49 \17\:net49) resistor r=1.0917 c=0
+    ri23 (\11\:net49 \12\:net49) resistor r=5 c=0
+    ri24 (\16\:net49 \17\:net49) resistor r=5 c=0
+    ri26 (\2\:net21 \4\:net21) resistor r=1.1402 c=0
+    ri27 (\4\:net21 \5\:net21) resistor r=0.5458 c=0
+    ri28 (\5\:net21 \7\:net21) resistor r=3.8977 c=0
+    ri30 (\4\:net21 \10\:net21) resistor r=0.6155 c=0
+    ri32 (\4\:net21 \13\:net21) resistor r=0.9913 c=0
+    ri34 (\5\:net21 \16\:net21) resistor r=0.5939 c=0
+    ri36 (net21 \2\:net21) resistor r=5 c=0
+    ri37 (\6\:net21 \7\:net21) resistor r=7.5 c=0
+    ri38 (\9\:net21 \10\:net21) resistor r=5 c=0
+    ri39 (\12\:net21 \13\:net21) resistor r=5 c=0
+    ri40 (\15\:net21 \16\:net21) resistor r=5 c=0
+    ri42 (\2\:net13 \4\:net13) resistor r=0.1108 c=0
+    ri44 (\4\:net13 \7\:net13) resistor r=0.9005 c=0
+    ri45 (\7\:net13 \9\:net13) resistor r=0.9597 c=0
+    ri47 (net13 \2\:net13) resistor r=7.5 c=0
+    ri48 (\5\:net13 \4\:net13) resistor r=5 c=0
+    ri49 (\8\:net13 \9\:net13) resistor r=5 c=0
+    ri50 (\11\:clk \6\:clk) resistor r=11.7478 c=0
+    ri52 (\2\:net9 \4\:net9) resistor r=1.1587 c=0
+    ri53 (\4\:net9 \5\:net9) resistor r=0.0746 c=0
+    ri54 (\5\:net9 \6\:net9) resistor r=0.5509 c=0
+    ri55 (\6\:net9 \8\:net9) resistor r=1.5083 c=0
+    ri57 (\4\:net9 \11\:net9) resistor r=2.8855 c=0
+    ri59 (\5\:net9 \14\:net9) resistor r=0.6828 c=0
+    ri61 (\6\:net9 \17\:net9) resistor r=0.6806 c=0
+    ri63 (net9 \2\:net9) resistor r=5 c=0
+    ri64 (\7\:net9 \8\:net9) resistor r=5 c=0
+    ri65 (\10\:net9 \11\:net9) resistor r=7.5 c=0
+    ri66 (\13\:net9 \14\:net9) resistor r=5 c=0
+    ri67 (\16\:net9 \17\:net9) resistor r=5 c=0
+    ri69 (\2\:net56 \4\:net56) resistor r=1.1416 c=0
+    ri70 (\4\:net56 \5\:net56) resistor r=0.5539 c=0
+    ri71 (\5\:net56 \6\:net56) resistor r=0.5539 c=0
+    ri72 (\6\:net56 \7\:net56) resistor r=0.4205 c=0
+    ri73 (\7\:net56 \8\:net56) resistor r=0.2805 c=0
+    ri74 (\8\:net56 \9\:net56) resistor r=0.2672 c=0
+    ri75 (\9\:net56 \10\:net56) resistor r=0.5539 c=0
+    ri76 (\10\:net56 \12\:net56) resistor r=1.1416 c=0
+    ri78 (\4\:net56 \15\:net56) resistor r=0.5873 c=0
+    ri80 (\5\:net56 \18\:net56) resistor r=0.5873 c=0
+    ri82 (\6\:net56 \21\:net56) resistor r=0.5873 c=0
+    ri84 (\7\:net56 \24\:net56) resistor r=0.5873 c=0
+    ri86 (\8\:net56 \27\:net56) resistor r=0.7606 c=0
+    ri88 (\9\:net56 \30\:net56) resistor r=0.5873 c=0
+    ri90 (\10\:net56 \33\:net56) resistor r=0.5873 c=0
+    ri92 (net56 \2\:net56) resistor r=5 c=0
+    ri93 (\11\:net56 \12\:net56) resistor r=5 c=0
+    ri94 (\14\:net56 \15\:net56) resistor r=5 c=0
+    ri95 (\17\:net56 \18\:net56) resistor r=5 c=0
+    ri96 (\20\:net56 \21\:net56) resistor r=5 c=0
+    ri97 (\23\:net56 \24\:net56) resistor r=5 c=0
+    ri98 (\26\:net56 \27\:net56) resistor r=5 c=0
+    ri99 (\29\:net56 \30\:net56) resistor r=5 c=0
+    ri100 (\32\:net56 \33\:net56) resistor r=5 c=0
+    ri101 (von \9\:von) resistor r=0.3403 c=0
+    ri102 (vop \1\:vop) resistor r=0.3575 c=0
+    ri104 (\1\:vop \4\:vop) resistor r=0.8133 c=0
+    ri105 (\4\:vop \5\:vop) resistor r=15 c=0
+    ri106 (\2\:vop \1\:vop) resistor r=15 c=0
+    ri108 (\2\:vss vss) resistor r=2.3983 c=0
+    ri109 (vss \5\:vss) resistor r=4.7411 c=0
+    ri111 (vss \8\:vss) resistor r=0.985 c=0
+    ri113 (vss \10\:vss) resistor r=0.985 c=0
+    ri115 (vss \13\:vss) resistor r=4.1183 c=0
+    ri117 (vss \15\:vss) resistor r=2.3983 c=0
+    ri119 (\1\:vss \2\:vss) resistor r=5 c=0
+    ri120 (\4\:vss \5\:vss) resistor r=15 c=0
+    ri121 (\7\:vss \8\:vss) resistor r=5 c=0
+    ri122 (\1\:vss \10\:vss) resistor r=5 c=0
+    ri123 (\12\:vss \13\:vss) resistor r=15 c=0
+    ri124 (\1\:vss \15\:vss) resistor r=5 c=0
+    ri126 (\2\:vdd vdd) resistor r=1.845 c=0
+    ri127 (vdd \5\:vdd) resistor r=0.9917 c=0
+    ri129 (vdd \8\:vdd) resistor r=0.9917 c=0
+    ri131 (vdd \11\:vdd) resistor r=0.9917 c=0
+    ri133 (vdd \14\:vdd) resistor r=0.9917 c=0
+    ri135 (vdd \17\:vdd) resistor r=0.9917 c=0
+    ri137 (vdd \20\:vdd) resistor r=0.9917 c=0
+    ri139 (vdd \22\:vdd) resistor r=0.9917 c=0
+    ri141 (vdd \25\:vdd) resistor r=0.9917 c=0
+    ri143 (vdd \28\:vdd) resistor r=1.765 c=0
+    ri145 (\1\:vdd \2\:vdd) resistor r=15 c=0
+    ri146 (\4\:vdd \5\:vdd) resistor r=7.5 c=0
+    ri147 (\7\:vdd \8\:vdd) resistor r=7.5 c=0
+    ri148 (\10\:vdd \11\:vdd) resistor r=7.5 c=0
+    ri149 (\13\:vdd \14\:vdd) resistor r=5 c=0
+    ri150 (\16\:vdd \17\:vdd) resistor r=5 c=0
+    ri151 (\19\:vdd \20\:vdd) resistor r=7.5 c=0
+    ri152 (\7\:vdd \22\:vdd) resistor r=7.5 c=0
+    ri153 (\24\:vdd \25\:vdd) resistor r=7.5 c=0
+    ri154 (\27\:vdd \28\:vdd) resistor r=15 c=0
+    rj1 (net49 \2\:net49) resistor r=35.2031 c=0
+    rj2 (\2\:net49 \3\:net49) resistor r=35.2345 c=0
+    rj3 (\2\:net49 \4\:net49) resistor r=67.2345 c=0
+    rj4 (\6\:net49 \5\:net49) resistor r=93.0871 c=0
+    rj5 (\4\:clk \5\:clk) resistor r=377.204 c=0
+    rj6 (\5\:clk \1\:clk) resistor r=154.748 c=0
+    rj7 (\5\:clk \3\:clk) resistor r=132.453 c=0
+    rj8 (\2\:vin \3\:vin) resistor r=100.204 c=0
+    rj9 (\3\:vin \4\:vin) resistor r=41.2345 c=0
+    rj10 (\4\:vin \5\:vin) resistor r=41.2345 c=0
+    rj11 (\5\:vin \6\:vin) resistor r=41.2345 c=0
+    rj12 (\6\:vin \7\:vin) resistor r=41.2345 c=0
+    rj13 (\7\:vin \1\:vin) resistor r=330.923 c=0
+    rj14 (\3\:vin \8\:vin) resistor r=58.9091 c=0
+    rj15 (\4\:vin \9\:vin) resistor r=58.9091 c=0
+    rj16 (\5\:vin \10\:vin) resistor r=58.9091 c=0
+    rj17 (\6\:vin \11\:vin) resistor r=58.9091 c=0
+    rj18 (\7\:vin \12\:vin) resistor r=58.9091 c=0
+    rj19 (\19\:net49 \8\:net49) resistor r=103.69 c=0
+    rj20 (\20\:net49 \7\:net49) resistor r=106.69 c=0
+    rj21 (\6\:clk \7\:clk) resistor r=516.069 c=0
+    rj22 (\7\:clk \2\:clk) resistor r=49.7198 c=0
+    rj23 (\7\:clk \8\:clk) resistor r=275.01 c=0
+    rj24 (\8\:clk \9\:clk) resistor r=60.8217 c=0
+    rj25 (\8\:clk \10\:clk) resistor r=158.822 c=0
+    rj26 (\12\:clk \13\:clk) resistor r=151.204 c=0
+    rj27 (\13\:clk \14\:clk) resistor r=90.2045 c=0
+    rj28 (\13\:clk \11\:clk) resistor r=17.4526 c=0
+    rj29 (\2\:vip \3\:vip) resistor r=113.204 c=0
+    rj30 (\3\:vip \4\:vip) resistor r=41.2345 c=0
+    rj31 (\4\:vip \5\:vip) resistor r=41.2345 c=0
+    rj32 (\5\:vip \6\:vip) resistor r=41.2345 c=0
+    rj33 (\6\:vip \7\:vip) resistor r=41.2345 c=0
+    rj34 (\7\:vip \1\:vip) resistor r=566.72 c=0
+    rj35 (\3\:vip \8\:vip) resistor r=71.9091 c=0
+    rj36 (\4\:vip \9\:vip) resistor r=71.9091 c=0
+    rj37 (\5\:vip \10\:vip) resistor r=71.9091 c=0
+    rj38 (\6\:vip \11\:vip) resistor r=71.9091 c=0
+    rj39 (\7\:vip \12\:vip) resistor r=71.9091 c=0
+    rj40 (\11\:net13 \12\:net13) resistor r=53.6172 c=0
+    rj41 (\12\:net13 \13\:net13) resistor r=367.328 c=0
+    rj42 (\13\:net13 \14\:net13) resistor r=137.72 c=0
+    rj43 (\14\:net13 \15\:net13) resistor r=125.204 c=0
+    rj44 (\12\:net13 \16\:net13) resistor r=31.6172 c=0
+    rj45 (\14\:net13 \17\:net13) resistor r=80.9091 c=0
+    rj46 (\7\:net13 \13\:net13) resistor r=10 c=0
+    rj47 (\9\:von \5\:von) resistor r=958.38 c=0
+    PM6 (\27\:vdd \4\:net49 \1\:von \7\:vdd) gpdk090_pmos1v_hvt w=4.8e-07 \
+        l=1e-07 as=0.1344p ad=0.1344p ps=1.52u pd=1.52u m=(1)*(1) \
+        simM=(1)*(1)
+    PM2 (\24\:vdd \9\:clk \6\:net21 \7\:vdd) gpdk090_pmos1v_hvt w=5e-07 \
+        l=1e-07 as=0.14p ad=0.14p ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM3 (\15\:net49 \10\:clk \19\:vdd \7\:vdd) gpdk090_pmos1v_hvt w=5e-07 \
+        l=1e-07 as=0.14p ad=0.14p ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM0 (\16\:vdd \17\:net13 \11\:net49 \7\:vdd) gpdk090_pmos1v_hvt \
+        w=1e-06 l=1e-07 as=0.28p ad=0.28p ps=2.56u pd=2.56u m=(1)*(1) \
+        simM=(1)*(1)
+    PM1 (\5\:net13 \19\:net49 \13\:vdd \7\:vdd) gpdk090_pmos1v_hvt w=1e-06 \
+        l=1e-07 as=0.28p ad=0.28p ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    PM4 (\10\:vdd \14\:clk net13 \7\:vdd) gpdk090_pmos1v_hvt w=5e-07 \
+        l=1e-07 as=0.14p ad=0.14p ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM5 (\4\:vdd \12\:clk \10\:net9 \7\:vdd) gpdk090_pmos1v_hvt w=5e-07 \
+        l=1e-07 as=0.14p ad=0.14p ps=1.56u pd=1.56u m=(1)*(1) simM=(1)*(1)
+    PM7 (\5\:vop \11\:net13 \1\:vdd \7\:vdd) gpdk090_pmos1v_hvt w=4.8e-07 \
+        l=1e-07 as=0.1344p ad=0.1344p ps=1.52u pd=1.52u m=(1)*(1) \
+        simM=(1)*(1)
+    NM5 (\12\:vss \3\:net49 \6\:von \1\:vss) gpdk090_nmos1v_hvt w=2.4e-07 \
+        l=1e-07 as=0.0672p ad=0.0672p ps=1.04u pd=1.04u m=(1)*(1) \
+        simM=(1)*(1)
+    NM2 (\12\:net21 \15\:net13 \16\:net49 \1\:vss) gpdk090_nmos1v_hvt \
+        w=1e-06 l=1e-07 as=0.28p ad=0.28p ps=2.56u pd=2.56u m=(1)*(1) \
+        simM=(1)*(1)
+    NM4 (\26\:net56 \4\:clk \7\:vss \1\:vss) gpdk090_nmos1v_hvt w=1e-06 \
+        l=1e-07 as=0.28p ad=0.28p ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    NM3 (\8\:net13 \20\:net49 \7\:net9 \1\:vss) gpdk090_nmos1v_hvt w=1e-06 \
+        l=1e-07 as=0.28p ad=0.28p ps=2.56u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    NM6 (\2\:vop \16\:net13 \4\:vss \1\:vss) gpdk090_nmos1v_hvt w=2.4e-07 \
+        l=1e-07 as=0.0672p ad=0.0672p ps=1.04u pd=1.04u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1_5__rcx (\16\:net9 \12\:vip \20\:net56 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.28p ad=0.16p ps=2.56u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1_4__rcx (\17\:net56 \11\:vip \16\:net9 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1_3__rcx (\13\:net9 \10\:vip \17\:net56 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1_2__rcx (\14\:net56 \9\:vip \13\:net9 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM1_1__rcx (net9 \8\:vip \14\:net56 \1\:vss) gpdk090_nmos1v w=1e-06 \
+        l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) simM=(1)*(1)
+    NM1 (net56 \2\:vip net9 \1\:vss) gpdk090_nmos1v w=1e-06 l=1e-07 \
+        as=0.16p ad=0.28p ps=1.32u pd=2.56u m=(1)*(1) simM=(1)*(1)
+    NM0_5__rcx (\15\:net21 \12\:vin \11\:net56 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.28p ad=0.16p ps=2.56u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM0_4__rcx (\32\:net56 \11\:vin \15\:net21 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM0_3__rcx (\9\:net21 \10\:vin \32\:net56 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM0_2__rcx (\29\:net56 \9\:vin \9\:net21 \1\:vss) gpdk090_nmos1v \
+        w=1e-06 l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) \
+        simM=(1)*(1)
+    NM0_1__rcx (net21 \8\:vin \29\:net56 \1\:vss) gpdk090_nmos1v w=1e-06 \
+        l=1e-07 as=0.16p ad=0.16p ps=1.32u pd=1.32u m=(1)*(1) simM=(1)*(1)
+    NM0 (\23\:net56 \2\:vin net21 \1\:vss) gpdk090_nmos1v w=1e-06 l=1e-07 \
+        as=0.16p ad=0.28p ps=1.32u pd=2.56u m=(1)*(1) simM=(1)*(1)
+ends comparator_hvt
+// End of subcircuit definition.
+
+// Library name: comparator
+// Cell name: comparator_hvt_tb
+// View name: schematic
+// Inherited view list: spectre cmos_sch cmos.sch schematic veriloga ahdl
+C1 (vop 0) capacitor c=10f
+C0 (von 0) capacitor c=10f
+V3 (vdd 0) vsource dc=vdd type=dc
+V2 (vss 0) vsource dc=0 type=dc
+V0 (vin 0) vsource dc=vcm type=dc
+V5 (clk 0) vsource type=pulse val0=0 val1=vdd period=100n delay=50n \
+        rise=50p fall=50p width=49.95n
+V1 (vip 0) vsource dc=vcm-20m type=pwl wave=[ 0 (vcm-20m) 2u (vcm+20m) ]
+I0 (clk vdd vin vip von vop vss) comparator_hvt
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=8u errpreset=conservative write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+save V3:p 
+saveOptions options save=allpub

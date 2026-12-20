@@ -11,3 +11,5 @@ gpdk*.scs
 *.lib.defs
 # Local preview of the README
 report.html
+# Layout database, kept on the PC only
+*.gds

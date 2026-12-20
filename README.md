@@ -222,5 +222,17 @@ The comparator meets its energy and power targets in every condition tested, bef
 | [docs](docs) | Detailed notes for each design step, numbered 01 to 08 |
 | [img](img) | Schematic, waveform, layout and result pictures |
 | [results](results) | All measured numbers as CSV tables |
+| [netlist](netlist) | Spectre netlists exported from Cadence |
 
-**Tools:** Cadence Virtuoso IC 6.1.5, Spectre, Assura and the gpdk090 PDK. Some early estimates used ngspice. PDK files are not included because they are licensed.
+| Netlist | What it simulates |
+|---|---|
+| [comparator_hvt_ramp.scs](netlist/comparator_hvt_ramp.scs) | Final design: function, delay, energy and power |
+| [comparator_hvt_offset_mc.scs](netlist/comparator_hvt_offset_mc.scs) | Final design: offset, 200 Monte Carlo samples |
+| [comparator_hvt_noise.scs](netlist/comparator_hvt_noise.scs) | Final design: transient noise |
+| [comparator_hvt_kickback.scs](netlist/comparator_hvt_kickback.scs) | Final design: kickback |
+| [comparator_hvt_post_layout_ramp.scs](netlist/comparator_hvt_post_layout_ramp.scs) | Final design with extracted wire resistance and capacitance |
+| [comparator_svt_ramp.scs](netlist/comparator_svt_ramp.scs) | First version, with standard-threshold transistors |
+
+All netlists are set to typical devices, 1.2 V and 27 °C. To run them, change the `include` line to the location of `gpdk090.scs` on your system.
+
+**Tools:** Cadence Virtuoso IC 6.1.5, Spectre, Assura and the gpdk090 PDK. Some early estimates used ngspice. PDK files are not included because they are licensed. The layout GDS is not included for the same reason. It is available on request.
