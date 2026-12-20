@@ -1,6 +1,10 @@
 # 8. Post-Layout
 
-Layout version 1, extracted with Assura RCX (R and C) into the view `av_extracted`. The testbenches are the same as before layout and use a config view to select the extracted cell.
+This page covers layout version 1 first, then [version 2](#layout-version-2), which is the final one.
+
+## Layout version 1
+
+Extracted with Assura RCX (R and C) into the view `av_extracted`. The testbenches are the same as before layout and use a config view to select the extracted cell.
 
 ![Extracted view](../img/post_layout/av_extracted.png)
 
@@ -45,11 +49,64 @@ The same 45 combinations as before layout. Data: [../results/pvt_post_layout_v1.
 
 ![Offset over PVT](../img/post_layout/offset_pvt_v1.png)
 
-The offset has the same sign at every point and favours `von`. The schematic has none, so the layout causes it. The likely reason is unequal wiring on the left and right halves of the latch. This has not been confirmed net by net.
+The offset has the same sign at every point and favours `von`. The schematic has none, so the layout causes it. The wiring of the two halves was not equal (see [the comparison](#wiring-left-against-right)).
+
+## Layout version 2
+
+The same circuit with a new, symmetric layout, extracted in the same way. Differences from version 1 are listed in [06_layout.md](06_layout.md).
+
+![Extracted view, version 2](../img/post_layout/av_extracted_v2.png)
+
+### Wiring, left against right
+
+Values from the extracted netlists. Left is the `vin` side.
+
+| Quantity | Version 1 | Version 2 |
+|---|---|---|
+| Latch output to inverter gate | 213 / 437 Ω | 113 / 113 Ω |
+| Latch output to opposite NMOS gate | 124 / 279 Ω | 105 / 135 Ω |
+| Latch output to opposite PMOS gate | 110 / 235 Ω | 109 / 79 Ω |
+| `clk` to outer precharge gate | 917 / 1278 Ω | 141 / 141 Ω |
+| `clk` to inner precharge gate | 1015 / 1217 Ω | 115 / 115 Ω |
+| Wiring capacitance of the latch node | 1.59 / 1.42 fF | 1.43 / 1.43 fF |
+| Coupling from `clk` to the input pair drain | 0.14 / 0.24 fF | 0.10 / 0.11 fF |
+
+### Systematic offset
+
+`vip` ramps slowly around `vin`, without mismatch, and half a ramp step is removed. Data: [../results/offset_post_layout_v2.csv](../results/offset_post_layout_v2.csv).
+
+| Ramp step | Points completed | Offset | Nominal |
+|---|---|---|---|
+| 1 mV per cycle | 45 of 45 | Between 0.5 and 1.5 mV at every point | 1.0 ± 0.5 mV |
+| 0.1 mV per cycle | 33 of 45 | 0.7 to 1.0 mV | 0.8 mV |
+
+The 0.1 mV run stopped early. All SS points, and SF at 1.32 V, are missing from it.
+
+Version 1 gave 9 to 32 mV. The offset still favours `von`. Several wires were changed at once, so the share of each one is not known.
+
+### Noise
+
+Transient noise, typical corner, 1.2 V, 27 °C, noise Fmax 50 GHz, 2000 decisions per run. Two inputs are used so that the offset cancels.
+
+| Input | Fraction of `vop` decisions |
+|---|---|
+| 0.5 mV | 0.325 |
+| 1.4 mV | 0.870 |
+
+This gives σ = **0.57 mV rms** (95% range about 0.54 to 0.60 mV) and an offset of 0.76 mV, which agrees with the ramp. The target is 0.7 mV.
+
+### Kickback
+
+| Input difference | Pre-layout | Version 1 | Version 2 | Target | Met |
+|---|---|---|---|---|---|
+| 1 mV | 0.43 mV | 0.84 mV | 0.94 mV | < 2.3 mV | Yes |
+| 100 mV | 5.08 mV | 3.65 mV | 5.55 mV | < 2.3 mV | No |
 
 ## Limitations and future work
 
-- Noise was not measured after layout. At the 0.5 mV test input, `von` wins every decision because of the offset, so the method used before layout gives no result. It would need an input near 20 mV.
-- The 20 mV systematic offset is about 4 LSB, and larger than the random offset (σ = 7.57 mV before layout).
+- Noise was not measured on version 1. At the 0.5 mV test input, `von` wins every decision because of the offset, so the method used before layout gives no result. It would need an input near 20 mV.
+- The 20 mV systematic offset of version 1 is about 4 LSB, and larger than the random offset (σ = 7.57 mV before layout).
 - A constant offset shifts every ADC code equally and does not cause nonlinearity, but it reduces the usable input range. It also changes with corner and temperature, so a single correction would not remove all of it.
-- A second layout should use matched left and right routing on the latch nodes, an interleaved input pair, and metal 2 instead of long poly for `clk`, `vin` and `vip`.
+- Energy, power and delay of version 2 still have to be measured with the same input ramp as version 1.
+- The 0.1 mV offset ramp of version 2 still has to be completed for 12 of the 45 points.
+- The input pair is not interleaved in either version.

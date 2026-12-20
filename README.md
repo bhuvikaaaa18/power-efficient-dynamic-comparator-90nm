@@ -7,9 +7,10 @@ This project designs a **StrongARM latch comparator** in 90 nm CMOS (gpdk090) at
 ## Main results
 
 - **55% less worst-case energy** than the first version of the design (189.2 fJ reduced to 85.0 fJ), by using high-threshold transistors.
-- **Energy and power targets are met at all 45 process, voltage and temperature points**, before and after layout.
+- **Energy and power targets are met at all 45 process, voltage and temperature points**, before layout and after the first layout.
+- **Layout offset reduced from 20 mV to 0.8 mV** by a second layout with matched left and right wiring.
 - The layout passes **DRC and LVS**. Its area is about 119 µm².
-- **Main limitation:** the layout adds a fixed offset of about 20 mV. See [section 8](#8-post-layout-simulation).
+- **Main limitation:** kickback is above its target for a large (100 mV) input. See [section 8](#8-post-layout-simulation).
 
 ## Contents
 
@@ -164,56 +165,63 @@ These results are for the final version, before layout.
 
 ## 7. Layout, DRC and LVS
 
-![Layout](img/layout/layout_v1.png)
+![Layout](img/layout/layout_v2.png)
+
+This is the second and final layout. The first one is in [docs/06_layout.md](docs/06_layout.md).
 
 | Check | Question it answers | Result |
 |---|---|---|
 | DRC | Does the layout follow the manufacturing rules? | **No errors** |
 | LVS | Is the layout the same circuit as the schematic? | **Match** |
 
-![DRC result](img/verification/drc_clean.png)
+![DRC result](img/verification/drc_clean_v2.png)
 
-![LVS result](img/verification/lvs_match.png)
+![LVS result](img/verification/lvs_match_v2.png)
 
 ## 8. Post-layout simulation
 
-Real wires have resistance and capacitance. These were extracted from the layout and the simulations were repeated.
+Real wires have resistance and capacitance. These were extracted from the layout and the simulations were repeated. This was done for two layouts of the same circuit.
 
-| Quantity | Before layout | After layout | Target |
-|---|---|---|---|
-| Energy, nominal | 59.8 fJ | 64.1 fJ | < 100 fJ |
-| Energy, worst case | 85.0 fJ | 87.9 fJ | < 100 fJ |
-| Power, nominal | 0.55 µW | 0.63 µW | < 1 µW |
-| Power, worst case | 0.78 µW | 0.86 µW | < 1 µW |
-| Delay of `von`, nominal | 206 ps | 199 ps | < 1 ns |
-| Delay of `von`, worst case | 548.3 ps | 517.5 ps | < 1 ns |
-| Fixed offset from the layout | About 0 | **20 mV** | None set |
-| Kickback, 1 mV input | 0.43 mV | 0.84 mV | < 2.3 mV |
-| Kickback, 100 mV input | 5.08 mV | 3.65 mV | < 2.3 mV (not met) |
-| Noise | 0.61 mV | Not measured | < 0.7 mV |
+| Quantity | Before layout | Layout 1 | Layout 2 (final) | Target |
+|---|---|---|---|---|
+| Fixed offset from the layout, nominal | About 0 | 20 mV | **0.8 mV** | None set |
+| Fixed offset from the layout, 45 points | Not simulated | 9 to 32 mV | **Below 1.5 mV** | None set |
+| Noise | 0.61 mV | Not measured | **0.57 mV** | < 0.7 mV |
+| Kickback, 1 mV input | 0.43 mV | 0.84 mV | 0.94 mV | < 2.3 mV |
+| Kickback, 100 mV input | 5.08 mV | 3.65 mV | 5.55 mV | < 2.3 mV (not met) |
+| Energy, nominal | 59.8 fJ | 64.1 fJ | To be measured | < 100 fJ |
+| Energy, worst case | 85.0 fJ | 87.9 fJ | To be measured | < 100 fJ |
+| Power, worst case | 0.78 µW | 0.86 µW | To be measured | < 1 µW |
+| Delay of `von`, worst case | 548.3 ps | 517.5 ps | To be measured | < 1 ns |
 
-**Energy and power still meet their targets at all 45 points.**
+**Layout 1 had a large offset.** `vip` had to be about 20 mV above `vin` before `vop` won. Its wires were not the same on the left and right: for example, the wire from the latch to the output inverter was 213 Ω on one side and 437 Ω on the other.
 
-**The offset is the main problem.** After layout, `vip` must be about 20 mV above `vin` before `vop` wins. Across the 45 points this ranges from 9 to 32 mV.
+![Offset of layout 1](img/post_layout/offset_pvt_v1.png)
 
-![Offset after layout](img/post_layout/offset_pvt_v1.png)
+**Layout 2 matches the two sides.** The transistor pairs sit symmetrically about one centre line, the latch wires are mirrored, and `clk`, `vin` and `vip` use metal 2 instead of long polysilicon.
 
-- **Likely cause:** the wires on the left and right halves of the latch are not identical, so one side is slower. This was not checked wire by wire.
-- **Effect on the ADC:** a constant offset shifts every output code equally and does not cause nonlinearity. It does reduce the usable input range, and it changes with temperature.
-- **Effect on the delay result:** `vop` does not switch at +1 mV, so only the `von` delay could be measured. That delay is slightly lower because the offset helps `von`. It is not a real speed improvement.
+| Wiring, left / right | Layout 1 | Layout 2 |
+|---|---|---|
+| Latch to inverter gate | 213 / 437 Ω | 113 / 113 Ω |
+| Latch to the opposite NMOS gate | 124 / 279 Ω | 105 / 135 Ω |
+| `clk` to the outer precharge transistors | 917 / 1278 Ω | 141 / 141 Ω |
+| Capacitance of the latch nodes | 1.59 / 1.42 fF | 1.43 / 1.43 fF |
+
+The offset fell from 20 mV to 0.8 mV, about 0.2 LSB. It is now much smaller than the random offset (σ = 7.57 mV). Several wires were changed at once, so the share of each one is not known.
+
+More detail is in [docs/08_post_layout.md](docs/08_post_layout.md).
 
 ## 9. Conclusion
 
-The comparator meets its energy and power targets in every condition tested, before and after layout. Changing to high-threshold transistors was the key step, because leakage dominated the energy at high temperature.
+The comparator meets its energy and power targets at all 45 points before layout and after the first layout. The second layout removes almost all of the offset that the first one added. Changing to high-threshold transistors was the key step, because leakage dominated the energy at high temperature.
 
 **Limitations**
 
-- The layout adds a 20 mV offset.
+- Energy, power and delay of the second layout still have to be measured under the same conditions as the first.
 - Kickback at 100 mV input is above its target.
-- Noise was not measured after layout.
 - Overdrive recovery, precharge time and offset against common-mode voltage were not tested.
 
-**Future work:** a second layout with matched left and right wiring, an interleaved input pair, and metal 2 in place of long polysilicon wires.
+**Future work:** an interleaved input pair, and lower kickback, for example with neutralisation capacitors.
 
 ## 10. Files in this folder
 
@@ -230,7 +238,8 @@ The comparator meets its energy and power targets in every condition tested, bef
 | [comparator_hvt_offset_mc.scs](netlist/comparator_hvt_offset_mc.scs) | Final design: offset, 200 Monte Carlo samples |
 | [comparator_hvt_noise.scs](netlist/comparator_hvt_noise.scs) | Final design: transient noise |
 | [comparator_hvt_kickback.scs](netlist/comparator_hvt_kickback.scs) | Final design: kickback |
-| [comparator_hvt_post_layout_ramp.scs](netlist/comparator_hvt_post_layout_ramp.scs) | Final design with extracted wire resistance and capacitance |
+| [comparator_hvt_post_layout_ramp.scs](netlist/comparator_hvt_post_layout_ramp.scs) | Layout 1, with extracted wire resistance and capacitance |
+| [comparator_hvt_post_layout_v2_ramp.scs](netlist/comparator_hvt_post_layout_v2_ramp.scs) | Layout 2 (final), with extracted wires: offset ramp |
 | [comparator_svt_ramp.scs](netlist/comparator_svt_ramp.scs) | First version, with standard-threshold transistors |
 
 All netlists are set to typical devices, 1.2 V and 27 °C. To run them, change the `include` line to the location of `gpdk090.scs` on your system.
